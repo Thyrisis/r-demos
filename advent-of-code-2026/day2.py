@@ -14,7 +14,7 @@ def read_input(input_file):
   return outlist
 
 waypoints = 'roygbv'
-program = read_input("advent-of-code-2026/day2_input.txt")
+program = read_input("advent-of-code-2026/day2_input.txt")[0]
 #5306 too high
 #program = 'roygbv'
 #program = 'vbgyor'
@@ -39,18 +39,24 @@ def part1(waypoints, program):
 
 print(part1(waypoints, program))
 
-waypoints = 'roygbv'
-program = 'rybryb'
+#program = 'rybryb'
+#program = 'vrvbvg'
+#program = 'groovyyoyo'
+#program = 'roygbvroygbvroygbv'
+#program = 'brgvvbbrbvgbgbrggoogrrrgvborrbrrrogrvbgobrrrgrbgrbvgrvrrgbb'
 def part2(waypoints, program):
   running_total = 0
 
-  start = program[0]
-  counts = {}
+  counts = {character: 0 for character in waypoints}
   for value in program:
       counts[value] = counts.get(value, 0) + 1
 
-  running_total += counts[start]
+  process_order = waypoints[1:] + waypoints[0]
 
-  return running_total
+  new_program = ''.join(character * counts[character] for character in reversed(process_order))
+
+  max_distance = part1(waypoints, new_program)
+
+  return max_distance
 
 print(part2(waypoints, program))
