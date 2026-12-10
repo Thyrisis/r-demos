@@ -20,19 +20,37 @@ program = read_input("advent-of-code-2026/day2_input.txt")
 #program = 'vbgyor'
 #program = 'vvvvvv'
 
-running_total = 0
+def part1(waypoints, program):
+  running_total = 0
 
-running_string = waypoints
-for line in program:
-  for character in line:
-    if len(running_string) < len(waypoints) + 1:
-      running_string += waypoints
+  running_string = waypoints
+  for line in program:
+    for character in line:
+      if len(running_string) < len(waypoints) + 1:
+        running_string += waypoints
 
-    position = running_string[1:].index(character) + 1
-    #print(f"running_string: {running_string}, character: {character}, position: {position}")
-    running_total += position
+      position = running_string[1:].index(character) + 1
+      #print(f"running_string: {running_string}, character: {character}, position: {position}")
+      running_total += position
 
-    running_string = running_string[position:]
+      running_string = running_string[position:]
 
-print(running_total)
+  return running_total
 
+print(part1(waypoints, program))
+
+waypoints = 'roygbv'
+program = 'rybryb'
+def part2(waypoints, program):
+  running_total = 0
+
+  start = program[0]
+  counts = {}
+  for value in program:
+      counts[value] = counts.get(value, 0) + 1
+
+  running_total += counts[start]
+
+  return running_total
+
+print(part2(waypoints, program))
